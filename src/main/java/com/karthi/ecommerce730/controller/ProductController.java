@@ -72,4 +72,26 @@ public class ProductController {
         map.put("code", "404");
         return  new ResponseEntity<>(map, HttpStatus.NOT_FOUND);
     }
+
+    @PutMapping("/product/{id}")
+    public ResponseEntity<?> updateProduct(@PathVariable Integer id,
+                                           @RequestPart Product product, MultipartFile image) {
+//        Check weather the product exists or no...
+        Product existingProduct = productService.findProductById(id).orElse(null); // DB -> Existing Data
+        if(existingProduct == null){
+            HashMap<String,Object> response = new HashMap<>();
+            response.put("message", "Error while fetching product using ID -> "+ id);
+            response.put("code", "404");
+            response.put("timestamp", System.currentTimeMillis());
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+//        Update the Product
+        try {
+            Product updatedProduct = productService.updateProduct(existingProduct,product,image);
+            return new ResponseEntity<>(updatedProduct, HttpStatus.OK);
+        }catch(Exception e){
+            e.printStackTrace();
+            return  new ResponseEntity<>(e.getMessage(), HttpStatus.BAD_REQUEST);
+        }
+    }
 }

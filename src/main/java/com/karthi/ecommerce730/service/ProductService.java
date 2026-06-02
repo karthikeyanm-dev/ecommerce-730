@@ -36,4 +36,21 @@ public class ProductService {
         product.setImage(image.getBytes());
         return  productRepo.save(product);
     }
+
+    public Product updateProduct(Product existingProduct,Product product, MultipartFile image) throws IOException {
+        existingProduct.setName(product.getName());
+        existingProduct.setDescription(product.getDescription());
+        existingProduct.setBrand(product.getBrand());
+        existingProduct.setPrice(product.getPrice());
+        existingProduct.setCategory(product.getCategory());
+        existingProduct.setReleaseDate(product.getReleaseDate());
+        existingProduct.setAvailable(product.isAvailable());
+        existingProduct.setStockQuantity(product.getStockQuantity());
+        if(image!=null){
+            existingProduct.setImageName(image.getOriginalFilename());
+            existingProduct.setImageType(image.getContentType());
+            existingProduct.setImage(image.getBytes());
+        }
+        return productRepo.save(existingProduct);
+    }
 }
