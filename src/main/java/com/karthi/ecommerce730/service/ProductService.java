@@ -1,6 +1,7 @@
 package com.karthi.ecommerce730.service;
 
 import com.karthi.ecommerce730.model.Product;
+import com.karthi.ecommerce730.model.dto.CatResponse;
 import com.karthi.ecommerce730.repo.ProductRepo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatusCode;
@@ -8,8 +9,10 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 @Service
 public class ProductService {
@@ -52,5 +55,24 @@ public class ProductService {
             existingProduct.setImage(image.getBytes());
         }
         return productRepo.save(existingProduct);
+    }
+
+    public List<Product> findProductByKeyword(String keyword) {
+        List<Product> products = productRepo.findByKeyword(keyword);
+        return products;
+    }
+
+    public List<CatResponse> findAllCategories() {
+        List<CatResponse> categories = new ArrayList<>();
+        List<String> allProductsCat = productRepo.findAllCategories();
+        for (String cat : allProductsCat) {
+            categories.add(
+                    new CatResponse(
+                            UUID.randomUUID(),
+                            cat
+                    )
+            );
+        }
+        return categories;
     }
 }

@@ -1,6 +1,7 @@
 package com.karthi.ecommerce730.controller;
 
 import com.karthi.ecommerce730.model.Product;
+import com.karthi.ecommerce730.model.dto.CatResponse;
 import com.karthi.ecommerce730.service.ProductService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -93,5 +94,17 @@ public class ProductController {
             e.printStackTrace();
             return  new ResponseEntity<>(e.getMessage(), HttpStatus.BAD_REQUEST);
         }
+    }
+
+    @GetMapping("/products/search")
+    public ResponseEntity<?> getProductsByName(@RequestParam String keyword){
+        List<Product> products = productService.findProductByKeyword(keyword);
+        return new ResponseEntity<>(products, HttpStatus.OK);
+    }
+
+    @GetMapping("/products/all-categories")
+    public ResponseEntity<?> getAllCategories(){
+        List<CatResponse> categories = productService.findAllCategories();
+        return new ResponseEntity<>(categories, HttpStatus.OK);
     }
 }
